@@ -16,9 +16,19 @@ class Settings:
     """
     
     # API Keys - Load from environment variables
+    # Try Streamlit secrets first, then fall back to .env
     GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-    # OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-    # GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+    
+    # For Streamlit Cloud - also check streamlit secrets
+    try:
+        import streamlit as st
+        if hasattr(st, 'secrets'):
+            GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", GROQ_API_KEY)
+    except:
+        pass
+    
+    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
     
     # Web Search Configuration
     WEB_SEARCH_ENGINE = "duckduckgo"  # No API key needed
@@ -30,7 +40,7 @@ class Settings:
     # LLM Configuration
     DEFAULT_TEMPERATURE = 0.2
     DEFAULT_MODEL = "groq"
-    DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+    DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"  # Updated active model
     
     # RAG Configuration
     CHUNK_SIZE = 400
